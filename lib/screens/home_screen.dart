@@ -15,7 +15,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<SteamProvider>(context);
-    provider.updateFrontPage();
 
     return Scaffold(
       appBar: AppBar(
