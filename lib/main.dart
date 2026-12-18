@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:steam_db_app/routes/navigator_routes.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MainApp());
 }
 
@@ -9,8 +11,11 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Material App",
+      routes: NavigatorRoutes.routes,
+      initialRoute: NavigatorRoutes.initialRoute,
     );
   }
 }
