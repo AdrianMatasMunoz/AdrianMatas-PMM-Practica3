@@ -10,18 +10,18 @@ class SteamApp extends BasicSteamApp {
   final DateTime _releaseDate;
 
   static final Map<String, int> steamMonthToInt = {
-    "JAN": DateTime.january,
+    "ENE": DateTime.january,
     "FEB": DateTime.february,
     "MAR": DateTime.march,
-    "APR": DateTime.april,
+    "ABR": DateTime.april,
     "MAY": DateTime.may,
     "JUN": DateTime.june,
     "JUL": DateTime.july,
-    "AUG": DateTime.august,
+    "AGO": DateTime.august,
     "SEP": DateTime.september,
     "OCT": DateTime.october,
     "NOV": DateTime.november,
-    "DEC": DateTime.december
+    "DIC": DateTime.december
   };
 
   static DateTime parseSteamDateFormat(String date) {
@@ -41,17 +41,20 @@ class SteamApp extends BasicSteamApp {
     required this._releaseDate
   });
 
-  factory SteamApp.fromJson(String str) => SteamApp.fromMap(json.decode(str));
+  factory SteamApp.fromJson(String str) {
+    Map<String, dynamic> parsedJson = json.decode(str);
+    return SteamApp.fromMap(parsedJson[parsedJson.keys.first]["data"]);
+  }
 
   factory SteamApp.fromMap(Map<String, dynamic> json) => SteamApp(
     id: json["steam_appid"],
     name: json["name"],
     platforms: Platforms.fromMap(json["platforms"]),
-    preu: json.containsKey("price_overview") ? json["price_orverview"]["final"]/100 : 0,
+    preu: json.containsKey("price_overview") ? json["price_overview"]["final"]/100 : 0,
     image: json["capsule_image"],
     description: json["short_description"],
-    developers: json["developers"],
-    genres: json["genres"].map((x) => x["description"]),
+    developers: (json["developers"] as List).cast<String>(),
+    genres: (json["genres"] as List).map((x) => x["description"].toString()).toList(),
     releaseDate: parseSteamDateFormat(json["release_date"]["date"])
   );
 

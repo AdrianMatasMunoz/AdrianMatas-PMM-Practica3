@@ -56,7 +56,7 @@ class SteamProvider extends ChangeNotifier {
       _baseUrl, _specificSearch, {
         'l': 'spanish',
         'cc': 'es',
-        'appids': id
+        'appids': '$id'
       }
     ));
 

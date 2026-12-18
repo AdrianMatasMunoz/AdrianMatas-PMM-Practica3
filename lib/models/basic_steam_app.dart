@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:steam_db_app/models/platforms.dart';
+import 'package:steam_db_app/providers/steam_provider.dart';
 
 class BasicSteamApp {
   final int _id;
@@ -42,7 +44,7 @@ class BasicSteamApp {
     return _image;
   }
 
-  Widget getWidget() {
+  Widget getWidget(BuildContext context) {
     return GestureDetector(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
@@ -53,6 +55,7 @@ class BasicSteamApp {
             elevation: 8,
             margin: EdgeInsets.all(5),
             child: Column(
+              mainAxisSize: .max,
               mainAxisAlignment: .center,
               spacing: 5,
               children: [
@@ -61,14 +64,23 @@ class BasicSteamApp {
                   image: NetworkImage(_image),
                   fit: BoxFit.contain,
                 ),
-                Divider(),
-                Text(name)
+                //Spacer(flex: 5,),
+                Text(name,
+                  style: TextStyle(
+                    fontSize: 24
+                  ),
+                )
               ],
             )
           ),
         ),
       ),
-      onTap: () => print("test"),
+      onTap: () async{
+        await Provider.of<SteamProvider>(context, listen: false).updateFoundSteamApp(_id);
+        if(context.mounted) {
+          await Navigator.of(context).pushNamed("/game");
+        }
+      },
     );
   }
 }

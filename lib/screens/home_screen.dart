@@ -15,6 +15,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<SteamProvider>(context);
+    provider.updateFrontPage();
 
     return Scaffold(
       appBar: AppBar(
@@ -30,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: ListView.builder(
         itemBuilder: (context, index) {
-          return provider.steamFrontPage[index].getWidget();
+          return provider.steamFrontPage[index].getWidget(context);
         },
         itemCount: provider.steamFrontPage.length,
         padding: EdgeInsets.all(10)
