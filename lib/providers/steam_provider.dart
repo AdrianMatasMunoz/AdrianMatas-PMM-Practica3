@@ -6,9 +6,9 @@ import 'package:http/http.dart' as http;
 import 'package:steam_db_app/models/steam_app.dart';
 
 class SteamProvider extends ChangeNotifier {
-  final String _baseUrl = "https://store.steampowered.com/";
-  final String _generalSearch = "api/storesearch";
-  final String _specificSearch = "api/appdetails";
+  final String _baseUrl = "store.steampowered.com";
+  final String _generalSearch = "/api/storesearch/";
+  final String _specificSearch = "/api/appdetails";
 
   List<BasicSteamApp> steamFrontPage = [];
   List<BasicSteamApp> nameSearchResults = [];
@@ -18,7 +18,7 @@ class SteamProvider extends ChangeNotifier {
     updateFrontPage();
   }
 
-  void updateFrontPage() async{
+  Future<void> updateFrontPage() async{
     final apiResult = await http.get(Uri.https(
       _baseUrl, _generalSearch, {
         'l': 'spanish',
@@ -34,7 +34,7 @@ class SteamProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateGamesByNameSearch(String name) async{
+  Future<void> updateGamesByNameSearch(String name) async{
     final apiResult = await http.get(Uri.https(
       _baseUrl, _generalSearch, {
         'l': 'spanish',
@@ -51,7 +51,7 @@ class SteamProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateFoundSteamApp(int id) async{
+  Future<void> updateFoundSteamApp(int id) async{
     final apiResult = await http.get(Uri.https(
       _baseUrl, _specificSearch, {
         'l': 'spanish',

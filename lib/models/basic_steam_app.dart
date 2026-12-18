@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:steam_db_app/models/platforms.dart';
 
 class BasicSteamApp {
@@ -7,6 +8,7 @@ class BasicSteamApp {
   final String _name;
   final Platforms _platforms;
   final double _preu;
+  final String _image;
 
   factory BasicSteamApp.fromJson(String str) => BasicSteamApp.fromMap(json.decode(str));
 
@@ -14,10 +16,11 @@ class BasicSteamApp {
     id: json["id"],
     name: json["name"],
     platforms: Platforms.fromMap(json["platforms"]),
-    preu: json.containsKey("price") ? json["price"]["final"]/100 : 0
+    preu: json.containsKey("price") ? json["price"]["final"]/100 : 0,
+    image: json["tiny_image"]
   );
 
-  BasicSteamApp({required this._id, required this._name, required this._platforms, required this._preu});
+  BasicSteamApp({required this._id, required this._name, required this._platforms, required this._preu, required this._image});
   
   int get appId {
     return _id;
@@ -33,5 +36,39 @@ class BasicSteamApp {
   
   double get preu {
     return _preu;
+  }
+
+  String get imageUrl {
+    return _image;
+  }
+
+  Widget getWidget() {
+    return GestureDetector(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Center(
+          child: Card(
+            shadowColor: Colors.indigo,
+            color: Colors.white,
+            elevation: 8,
+            margin: EdgeInsets.all(5),
+            child: Column(
+              mainAxisAlignment: .center,
+              spacing: 5,
+              children: [
+                FadeInImage(
+                  placeholder: AssetImage("assets/placeholder.png"),
+                  image: NetworkImage(_image),
+                  fit: BoxFit.contain,
+                ),
+                Divider(),
+                Text(name)
+              ],
+            )
+          ),
+        ),
+      ),
+      onTap: () => print("test"),
+    );
   }
 }
