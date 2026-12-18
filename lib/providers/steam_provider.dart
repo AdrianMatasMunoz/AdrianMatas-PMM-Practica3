@@ -3,14 +3,16 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:steam_db_app/models/basic_steam_app.dart';
 import 'package:http/http.dart' as http;
+import 'package:steam_db_app/models/steam_app.dart';
 
 class SteamProvider extends ChangeNotifier {
   final String _baseUrl = "https://store.steampowered.com/";
-  final String _basicSearch = "api/storesearch";
-  final String _filteredSearch = "search/results";
+  final String _generalSearch = "api/storesearch";
+  final String _specificSearch = "api/appdetails";
 
   List<BasicSteamApp> steamFrontPage = [];
   List<BasicSteamApp> nameSearchResults = [];
+  SteamApp? foundSteamApp;
 
   SteamProvider() {
     updateFrontPage();
@@ -18,26 +20,51 @@ class SteamProvider extends ChangeNotifier {
 
   void updateFrontPage() async{
     final apiResult = await http.get(Uri.https(
-      _baseUrl, _basicSearch, {
+      _baseUrl, _generalSearch, {
         'l': 'spanish',
         'cc': 'es'
       }
     ));
 
-    steamFrontPage = List<BasicSteamApp>.from(json.decode(apiResult.body)["items"].map((x) => BasicSteamApp.fromMap(x)));
+    if(apiResult.body == "null") {
+      steamFrontPage = [];
+    } else {
+      steamFrontPage = List<BasicSteamApp>.from(json.decode(apiResult.body)["items"].map((x) => BasicSteamApp.fromMap(x)));
+    }
     notifyListeners();
   }
 
   void updateGamesByNameSearch(String name) async{
     final apiResult = await http.get(Uri.https(
-      _baseUrl, _basicSearch, {
+      _baseUrl, _generalSearch, {
         'l': 'spanish',
         'cc': 'es',
         'term': name
       }
     ));
 
-    nameSearchResults = List<BasicSteamApp>.from(json.decode(apiResult.body)["items"].map((x) => BasicSteamApp.fromMap(x)));
+    if(apiResult.body == "null") {
+      nameSearchResults = [];
+    } else {
+      nameSearchResults = List<BasicSteamApp>.from(json.decode(apiResult.body)["items"].map((x) => BasicSteamApp.fromMap(x)));
+    }
+    notifyListeners();
+  }
+
+  void updateFoundSteamApp(int id) async{
+    final apiResult = await http.get(Uri.https(
+      _baseUrl, _specificSearch, {
+        'l': 'spanish',
+        'cc': 'es',
+        'appids': id
+      }
+    ));
+
+    if(apiResult.body == "null") {
+      foundSteamApp = null;
+    } else {
+      foundSteamApp = SteamApp.fromJson(apiResult.body);
+    }
     notifyListeners();
   }
 }

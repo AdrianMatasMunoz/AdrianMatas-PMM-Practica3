@@ -14,7 +14,7 @@ class BasicSteamApp {
     id: json["id"],
     name: json["name"],
     platforms: Platforms.fromMap(json["platforms"]),
-    preu: json["price"]["final"]/100
+    preu: json.containsKey("price") ? json["price"]["final"]/100 : 0
   );
 
   BasicSteamApp({required this._id, required this._name, required this._platforms, required this._preu});
