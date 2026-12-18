@@ -22,4 +22,21 @@ class Platforms {
   bool get isOnLinux {
     return _linux;
   }
+
+  @override
+  String toString() {
+    String platforms = "";
+
+    if(_windows) platforms += "Windows, ";
+    if(_mac) platforms += "Mac, ";
+    if(_linux) platforms += "Linux";
+
+    if(platforms.isEmpty) {
+      platforms = "No platforms available";
+    } else if(platforms.endsWith(", ")) {
+      platforms = platforms.substring(0, platforms.length-2);
+    }
+
+    return platforms;
+  }
 }

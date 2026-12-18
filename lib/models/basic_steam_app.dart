@@ -50,25 +50,32 @@ class BasicSteamApp {
         borderRadius: BorderRadius.circular(20),
         child: Center(
           child: Card(
+            clipBehavior: .hardEdge,
             shadowColor: Colors.indigo,
             color: Colors.white,
             elevation: 8,
-            margin: EdgeInsets.all(5),
+            //margin: EdgeInsets.all(5),
             child: Column(
               mainAxisSize: .max,
               mainAxisAlignment: .center,
-              spacing: 5,
+              spacing: 10,
               children: [
                 FadeInImage(
                   placeholder: AssetImage("assets/placeholder.png"),
                   image: NetworkImage(_image),
-                  fit: BoxFit.contain,
+                  width: double.infinity,
+                  fit: BoxFit.cover
                 ),
-                //Spacer(flex: 5,),
+                /*Divider(
+                  thickness: 1,
+                ),*/
                 Text(name,
                   style: TextStyle(
-                    fontSize: 24
+                    fontSize: 16,
                   ),
+                  overflow: .ellipsis,
+                  softWrap: true,
+                  maxLines: 4,
                 )
               ],
             )
