@@ -22,9 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text("Steam Database"),
         actions: [
           IconButton(
-            onPressed: () {
-              print("test");
-            },
+            onPressed: () => Navigator.of(context).pushNamed("/search"),
             icon: Icon(Icons.search)
           )
         ],
